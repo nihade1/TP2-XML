@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- ============================================================
+     DTD : structure d'un relevé de compte bancaire
+     ============================================================ -->
+
+<!-- Élément racine : un relevé contient, dans l'ordre,
+     la date du relevé, le solde puis la liste des opérations -->
+<!ELEMENT releve (dateReleve, solde, operations)>
+<!ATTLIST releve
+    RIB CDATA #REQUIRED>
+
+<!-- Date d'édition du relevé (contenu textuel) -->
+<!ELEMENT dateReleve (#PCDATA)>
+
+<!-- Solde du compte (contenu textuel) -->
+<!ELEMENT solde (#PCDATA)>
+
+<!-- Bloc des opérations : au moins une opération (+) -->
+<!ELEMENT operations (operation+)>
+<!ATTLIST operations
+    dateDebut CDATA #REQUIRED
+    dateFin   CDATA #REQUIRED>
+
+<!-- Une opération : élément vide décrit uniquement par ses attributs -->
+<!ELEMENT operation EMPTY>
+<!ATTLIST operation
+    type        (CREDIT|DEBIT) #REQUIRED
+    date        CDATA          #REQUIRED
+    montant     CDATA          #REQUIRED
+    description CDATA          #REQUIRED>

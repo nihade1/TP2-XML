@@ -1,0 +1,66 @@
+================================================================
+  1. STRUCTURE GRAPHIQUE DE L'ARBRE XML  -  Relevé de compte
+================================================================
+
+Légende :   [ ]  = élément
+            ( )  = attribut
+            *    = 0..N (répétable)
+            +    = 1..N (répétable, au moins une fois)
+
+
+                          +------------------+
+                          |    [ releve ]    |
+                          |  ( RIB )         |
+                          +------------------+
+                                   |
+        +--------------------------+--------------------------+
+        |                          |                          |
+        v                          v                          v
++----------------+       +----------------+        +------------------------+
+| [ dateReleve ] |       |   [ solde ]    |        |    [ operations ]      |
+|   #texte       |       |    #texte      |        | ( dateDebut )          |
+| ex: 2021-11-10 |       |  ex: 14500     |        | ( dateFin )            |
++----------------+       +----------------+        +------------------------+
+                                                              |
+                                                              | +  (1..N)
+                                                              v
+                                                   +------------------------+
+                                                   |    [ operation ]       |
+                                                   |  ( type )  CREDIT|DEBIT |
+                                                   |  ( date )              |
+                                                   |  ( montant )           |
+                                                   |  ( description )       |
+                                                   |  élément vide (EMPTY)  |
+                                                   +------------------------+
+
+
+----------------------------------------------------------------
+  Vue arborescente indentée équivalente
+----------------------------------------------------------------
+
+releve                         (racine)
+│   @RIB
+│
+├── dateReleve                 (texte : date du relevé)
+│
+├── solde                      (texte : solde du compte)
+│
+└── operations
+    │   @dateDebut
+    │   @dateFin
+    │
+    └── operation  (1..N)      (élément vide)
+            @type              -> CREDIT | DEBIT
+            @date
+            @montant
+            @description
+
+
+----------------------------------------------------------------
+  Cardinalités
+----------------------------------------------------------------
+  releve      1              (racine unique)
+  dateReleve  1
+  solde       1
+  operations  1
+  operation   1..N  (au moins une opération)
